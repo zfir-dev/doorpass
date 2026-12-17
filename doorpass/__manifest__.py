@@ -1,7 +1,7 @@
 {
     'name': 'DoorPass Event Check-in',
     'summary': 'Offline-first QR ticket scanning, signed attendee passes and a scanner app for Odoo Events.',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Marketing/Events',
     'author': 'Zafir Sk Heerah',
     'maintainer': 'Zafir Sk Heerah',
