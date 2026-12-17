@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_doorpass_device_user,doorpass.device user,model_doorpass_device,event.group_event_user,1,0,0,0
+access_doorpass_device_manager,doorpass.device manager,model_doorpass_device,event.group_event_manager,1,1,1,1
+access_doorpass_scan_log_user,doorpass.scan.log user,model_doorpass_scan_log,event.group_event_user,1,0,0,0
+access_doorpass_scan_log_manager,doorpass.scan.log manager,model_doorpass_scan_log,event.group_event_manager,1,1,0,1
