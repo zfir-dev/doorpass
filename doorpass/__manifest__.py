@@ -1,6 +1,6 @@
 {
     'name': 'DoorPass Event Check-in & QR Ticketing',
-    'summary': 'Offline-first QR ticketing, event check-in, badge scanner, ticket validation, and mobile scanner app for Odoo Events.',
+    'summary': 'Offline-first QR ticketing, QR scanner, e-ticket, offline check-in, event badge scanner, ticket validation & mobile attendee check-in app for Odoo Events.',
     'description': """
 DoorPass Event Check-in & QR Ticketing
 ======================================
@@ -46,7 +46,7 @@ Event entry management and attendance tracking
 * Real-time attendance tracking per event.
 * Check-in log and scan audit log of every scan, device and result.
 """,
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'category': 'Marketing/Events',
     'author': 'Zafir Sk Heerah',
     'maintainer': 'Zafir Sk Heerah',
