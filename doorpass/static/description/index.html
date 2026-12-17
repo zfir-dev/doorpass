@@ -2,10 +2,11 @@
     <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
         <div class="text-center" style="padding:24px 12px 8px;">
             <img src="icon.png" alt="DoorPass" style="width:96px;height:96px;border-radius:20px;"/>
-            <h2 style="font-size:34px;font-weight:800;margin:16px 0 6px;color:#0f172a;">DoorPass Event Check-in</h2>
-            <p style="font-size:18px;color:#475569;max-width:720px;margin:0 auto;">
-                Turn any phone into an offline-first QR scanner for Odoo Events. Signed tickets are verified on the
-                device, so the door keeps moving even when the venue Wi-Fi does not.
+            <h2 style="font-size:34px;font-weight:800;margin:16px 0 6px;color:#0f172a;">DoorPass Event Check-in &amp; QR Ticketing</h2>
+            <p style="font-size:18px;color:#475569;max-width:760px;margin:0 auto;">
+                QR ticketing and event check-in for Odoo Events. Send every attendee a signed QR e-ticket, then turn any
+                phone into an offline QR scanner and badge scanner. Tickets are validated on the device, so offline
+                check-in keeps the door moving even when the venue Wi-Fi does not.
             </p>
         </div>
     </div>
@@ -16,20 +17,40 @@
         <div class="row" style="margin:12px 0;">
             <div class="col-md-4" style="padding:12px;">
                 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
-                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Works offline</h3>
-                    <p style="color:#475569;">The scanner app downloads signed tickets and checks them with no connection. Scans queue up and sync automatically.</p>
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Offline check-in</h3>
+                    <p style="color:#475569;">The mobile scanner downloads signed tickets and checks them with no connection. Scans queue up and sync in the background.</p>
                 </div>
             </div>
             <div class="col-md-4" style="padding:12px;">
                 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
-                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Tamper-proof QR codes</h3>
-                    <p style="color:#475569;">Each attendee QR code is signed with HMAC-SHA256 using a per-event secret. Edited or forged codes show red instantly.</p>
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Ticket validation you can trust</h3>
+                    <p style="color:#475569;">Each QR code ticket is signed with HMAC-SHA256 using a per-event secret. Duplicate scan detection flags reused tickets and forged codes show red instantly.</p>
                 </div>
             </div>
             <div class="col-md-4" style="padding:12px;">
                 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
                     <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Built on Odoo Events</h3>
-                    <p style="color:#475569;">Uses your existing events, ticket types and registrations. Accepted scans mark attendees as Attended.</p>
+                    <p style="color:#475569;">Uses your existing events, ticket types and event registrations. Accepted scans mark attendees as Attended for attendance tracking.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin:0 0 12px;">
+            <div class="col-md-4" style="padding:12px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">QR scanner on any phone</h3>
+                    <p style="color:#475569;">An installable PWA scanner and camera scanner for Android, iPhone and laptops, with manual code entry and attendee name search.</p>
+                </div>
+            </div>
+            <div class="col-md-4" style="padding:12px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">E-ticket and digital pass</h3>
+                    <p style="color:#475569;">Every attendee gets a mobile e-ticket page with a large QR code. Print the same QR code on the event badge or attendee badge.</p>
+                </div>
+            </div>
+            <div class="col-md-4" style="padding:12px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Door control and gate check-in</h3>
+                    <p style="color:#475569;">Pair one staff scanner per door or gate. The Check-In Log records every accepted, duplicate and invalid scan as an audit trail.</p>
                 </div>
             </div>
         </div>
@@ -38,9 +59,33 @@
 
 <section class="oe_container">
     <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
-        <h3 class="text-center" style="font-size:26px;font-weight:800;color:#0f172a;margin:24px 0 12px;">Event settings and live counters</h3>
-        <p class="text-center" style="color:#475569;">Smart buttons show paired devices, scans and checked-in attendees. Open the scanner straight from the event.</p>
-        <div class="text-center"><img src="screenshot_event_form.png" alt="Event form with DoorPass" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+        <h3 class="text-center" style="font-size:26px;font-weight:800;color:#0f172a;margin:24px 0 8px;">How QR ticketing and event check-in work</h3>
+        <p class="text-center" style="color:#475569;font-size:16px;max-width:760px;margin:0 auto;">From event registration to attendee check-in at the door, in five steps.</p>
+        <div style="margin:28px 0 8px;">
+            <h4 style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px;">1. Enable event check-in in Odoo Events and register attendees</h4>
+            <p style="color:#475569;font-size:16px;margin:0 0 12px;">Tick DoorPass Check-In on the event, choose the check-in policy and allow offline check-in. Each event registration gets its own registration QR code.</p>
+            <div class="text-center"><img src="flow-1-enable-register.png" alt="Enable event check-in in Odoo Events and register attendees" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+        </div>
+        <div style="margin:28px 0 8px;">
+            <h4 style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px;">2. Send each attendee a signed QR e-ticket</h4>
+            <p style="color:#475569;font-size:16px;margin:0 0 12px;">A mobile e-ticket and digital pass for every attendee: email it, show it on a phone or print it on the event badge or attendee badge.</p>
+            <div class="text-center"><img src="flow-2-signed-eticket.png" alt="Send each attendee a signed QR e-ticket" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+        </div>
+        <div style="margin:28px 0 8px;">
+            <h4 style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px;">3. Scan with the offline QR scanner</h4>
+            <p style="color:#475569;font-size:16px;margin:0 0 12px;">Pair staff phones as a mobile scanner. The PWA scanner verifies each QR code ticket on the device for fast attendee check-in, even with no internet.</p>
+            <div class="text-center"><img src="flow-3-offline-scan.png" alt="Scan with the offline QR scanner" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+        </div>
+        <div style="margin:28px 0 8px;">
+            <h4 style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px;">4. Duplicate scan detection and ticket validation</h4>
+            <p style="color:#475569;font-size:16px;margin:0 0 12px;">Reused tickets show Already used and forged or edited QR codes fail the signature check, so door control stays tight at every gate.</p>
+            <div class="text-center"><img src="flow-4-duplicate-invalid.png" alt="Duplicate scan detection and ticket validation" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+        </div>
+        <div style="margin:28px 0 8px;">
+            <h4 style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px;">5. Live scan audit log and attendance tracking</h4>
+            <p style="color:#475569;font-size:16px;margin:0 0 12px;">Every scan lands in the Check-In Log with device, time and offline flag, and the attendee is marked Attended in Odoo Events.</p>
+            <div class="text-center"><img src="flow-5-audit-attendance.png" alt="Live scan audit log and attendance tracking" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+        </div>
     </div>
 </section>
 
@@ -48,17 +93,17 @@
     <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
         <div class="row" style="align-items:center;margin-top:28px;">
             <div class="col-md-6" style="padding:12px;">
-                <h3 style="font-size:24px;font-weight:800;color:#0f172a;">Offline scanner app</h3>
+                <h3 style="font-size:24px;font-weight:800;color:#0f172a;">Offline mobile scanner app</h3>
                 <ul style="color:#475569;font-size:16px;line-height:1.7;">
-                    <li>Installable app at <code>/doorpass/scanner</code> (Android, iPhone, laptops)</li>
-                    <li>Camera scanning, manual code entry and attendee name search</li>
+                    <li>Installable PWA scanner at <code>/doorpass/scanner</code> (Android, iPhone, laptops)</li>
+                    <li>QR scanner with camera scanning, manual code entry and attendee name search</li>
                     <li>Green, yellow and red feedback in well under a second</li>
-                    <li>Pending scans counter and automatic background sync</li>
-                    <li>Pair a phone in seconds with a short-lived QR pairing code</li>
+                    <li>Offline check-in with a pending scans counter and automatic background sync</li>
+                    <li>Pair a staff phone in seconds with a short-lived QR pairing code</li>
                 </ul>
             </div>
             <div class="col-md-6 text-center" style="padding:12px;">
-                <img src="screenshot_scanner.png" alt="DoorPass scanner" style="max-width:320px;width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.25);"/>
+                <img src="screenshot_scanner.png" alt="DoorPass offline QR scanner" style="max-width:320px;width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.25);"/>
             </div>
         </div>
     </div>
@@ -68,11 +113,11 @@
     <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
         <div class="row" style="align-items:center;margin-top:28px;">
             <div class="col-md-6 text-center" style="padding:12px;">
-                <img src="screenshot_ticket.png" alt="Attendee pass" style="max-width:320px;width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.25);"/>
+                <img src="screenshot_ticket.png" alt="DoorPass QR e-ticket and digital pass" style="max-width:320px;width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.25);"/>
             </div>
             <div class="col-md-6" style="padding:12px;">
-                <h3 style="font-size:24px;font-weight:800;color:#0f172a;">Mobile attendee pass</h3>
-                <p style="color:#475569;font-size:16px;">Every registration gets a private pass page at <code>/doorpass/ticket/&lt;token&gt;</code> with the event, ticket type, check-in status and a large scannable QR code.</p>
+                <h3 style="font-size:24px;font-weight:800;color:#0f172a;">QR e-ticket and digital pass</h3>
+                <p style="color:#475569;font-size:16px;">Every registration gets a private e-ticket page at <code>/doorpass/ticket/&lt;token&gt;</code> with the event, ticket type, check-in status and a large scannable QR code.</p>
                 <h3 style="font-size:24px;font-weight:800;color:#0f172a;margin-top:20px;">Desk tools</h3>
                 <p style="color:#475569;font-size:16px;">Check an attendee in by hand or undo a mistaken check-in from the registration form. Every scan lands in the Check-In Log.</p>
             </div>
@@ -81,14 +126,12 @@
 </section>
 
 <section class="oe_container">
-    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
-        <h3 class="text-center" style="font-size:26px;font-weight:800;color:#0f172a;margin:28px 0 12px;">Paired device and check-in log</h3>
-        <div class="text-center"><img src="screenshot_devices.png" alt="Check-in log" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
-    </div>
-</section>
-
-<section class="oe_container">
     <div class="oe_row oe_spaced" style="max-width:900px;margin:0 auto;">
+        <h3 class="text-center" style="font-size:24px;font-weight:800;color:#0f172a;margin:28px 0 8px;">Made for every kind of event</h3>
+        <p class="text-center" style="color:#475569;font-size:16px;">
+            Conference, festival, concert, expo, trade show, workshop, seminar, meetup, gala or corporate event:
+            DoorPass handles guest check-in, visitor check-in and venue check-in for crowds of any size.
+        </p>
         <div style="background:#0f172a;color:#e2e8f0;border-radius:16px;padding:24px;margin:28px 0;">
             <h3 style="font-size:22px;font-weight:800;color:#fff;">Setup in three steps</h3>
             <ol style="font-size:16px;line-height:1.8;margin:0;">
