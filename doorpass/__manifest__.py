@@ -22,9 +22,10 @@ QR ticketing and digital passes
 
 Event check-in and scanner app
 ------------------------------
-* QR code check-in for attendee check-in, guest check-in and visitor check-in.
+* QR code check-in (event checkin) for attendee check-in, guest check-in and
+  visitor check-in.
 * Ticket scanner / QR scanner / badge scanner as a mobile scanner PWA:
-  a camera scanner and web scanner that runs in any phone browser.
+  a PWA scanner, camera scanner and web scanner that runs in any phone browser.
 * Staff scanner devices registered and managed from Odoo.
 
 Offline-first check-in
