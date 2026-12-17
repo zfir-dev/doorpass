@@ -405,7 +405,7 @@
     }).catch(function (e) {
       state.token = null;
       setSync('', '');
-      pairError(e.status === 401 ? 'This pairing code was rejected. It may have expired; generate a new one in Odoo.' : 'Pairing failed: ' + e.message + '. Check the connection and try again.');
+      pairError(e.status === 401 ? 'This pairing code was rejected. It may have expired; generate a new one in Odoo.' : e.status === 409 ? e.message : 'Pairing failed: ' + e.message + '. Check the connection and try again.');
       show('pair');
       return false;
     }).then(function (ok) { $('pair-btn').disabled = $('pair-scan-btn').disabled = false; return ok; });

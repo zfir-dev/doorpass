@@ -10,7 +10,7 @@ from odoo.tools.misc import format_datetime
 from ..models import signer
 from ..models.doorpass_scan_log import CURSOR_OVERLAP
 
-ASSET_VERSION = '1.0.0'
+ASSET_VERSION = '1.0.1'
 SCOPE = '/doorpass/'
 STATIC = '/doorpass/static/src/scanner/'
 PRECACHE = [
@@ -62,15 +62,20 @@ class DoorPassController(http.Controller):
 
     @http.route('/doorpass/scanner', type='http', auth='public', methods=['GET'], sitemap=False)
     def scanner(self, **kw):
+        edition = request.env['doorpass.edition.mixin'].sudo()
+        is_pro = edition._doorpass_is_pro()
         config = {
             'apiUrl': '/doorpass/api/v1',
             'scope': SCOPE,
             'swUrl': '/doorpass/sw.js',
             'fallbackUrl': STATIC + 'qr-fallback.js?v=' + ASSET_VERSION,
             'version': ASSET_VERSION,
+            'pro': is_pro,
         }
         response = request.render('doorpass.scanner_page', {
             'config_json': json.dumps(config),
+            'is_pro': is_pro,
+            'upgrade_url': edition._doorpass_upgrade_url(),
             'static_url': STATIC,
             'asset_version': ASSET_VERSION,
         })
