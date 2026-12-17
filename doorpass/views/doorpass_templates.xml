@@ -38,6 +38,7 @@
         <input id="pair-code" class="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD 2345"/>
         <input id="pair-operator" autocomplete="name" placeholder="Your name (optional)"/>
         <button id="pair-btn" type="button" class="wide">Pair and download tickets</button>
+        <p t-if="not is_pro" class="edition muted small center">DoorPass Lite pairs 1 scanner. <a t-att-href="upgrade_url" target="_blank" rel="noopener">DoorPass Pro</a> unlocks unlimited devices and multi-gate sync.</p>
     </section>
 
     <section id="events" hidden="hidden">
@@ -78,6 +79,7 @@
         </div>
         <p id="sync-status" class="muted small"></p>
         <button id="unpair-btn" type="button" class="link">Unpair this device</button>
+        <p t-if="not is_pro" class="edition muted small center">Lite · 1 device · <a t-att-href="upgrade_url" target="_blank" rel="noopener">DoorPass Pro</a> unlocks unlimited devices and multi-gate sync</p>
     </section>
 </main>
 <script t-attf-src="{{ static_url }}scanner.js?v={{ asset_version }}"></script>
