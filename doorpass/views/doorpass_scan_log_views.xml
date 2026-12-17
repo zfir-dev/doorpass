@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="doorpass_scan_log_view_list" model="ir.ui.view">
+        <field name="name">doorpass.scan.log.list</field>
+        <field name="model">doorpass.scan.log</field>
+        <field name="arch" type="xml">
+            <list string="Check-In Log" create="0" edit="0"
+                  decoration-muted="result in ('duplicate', 'limit_reached')"
+                  decoration-danger="result in ('invalid', 'revoked')">
+                <field name="scanned_at"/>
+                <field name="event_id"/>
+                <field name="registration_id"/>
+                <field name="ticket_id" optional="show"/>
+                <field name="direction"/>
+                <field name="result" widget="badge" decoration-success="result == 'accepted'"
+                       decoration-warning="result in ('duplicate', 'limit_reached')"
+                       decoration-danger="result in ('invalid', 'revoked')"/>
+                <field name="device_id"/>
+                <field name="offline" optional="show"/>
+                <field name="synced_at" optional="hide"/>
+                <field name="note" optional="show"/>
+                <field name="client_event_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="doorpass_scan_log_view_form" model="ir.ui.view">
+        <field name="name">doorpass.scan.log.form</field>
+        <field name="model">doorpass.scan.log</field>
+        <field name="arch" type="xml">
+            <form string="Scan" create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="registration_id" placeholder="Unknown ticket"/></h1>
+                        <field name="result" widget="badge" decoration-success="result == 'accepted'"
+                               decoration-warning="result in ('duplicate', 'limit_reached')"
+                               decoration-danger="result in ('invalid', 'revoked')"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="event_id"/>
+                            <field name="ticket_id"/>
+                            <field name="direction"/>
+                            <field name="note"/>
+                        </group>
+                        <group>
+                            <field name="device_id"/>
+                            <field name="scanned_at"/>
+                            <field name="synced_at"/>
+                            <field name="offline"/>
+                            <field name="client_event_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="doorpass_scan_log_view_search" model="ir.ui.view">
+        <field name="name">doorpass.scan.log.search</field>
+        <field name="model">doorpass.scan.log</field>
+        <field name="arch" type="xml">
+            <search string="Check-In Log">
+                <field name="registration_id"/>
+                <field name="event_id"/>
+                <field name="device_id"/>
+                <field name="client_event_id"/>
+                <filter string="Accepted" name="filter_accepted" domain="[('result', '=', 'accepted')]"/>
+                <filter string="Rejected" name="filter_rejected" domain="[('result', '!=', 'accepted')]"/>
+                <filter string="Offline" name="filter_offline" domain="[('offline', '=', True)]"/>
+                <separator/>
+                <filter string="Scanned" name="filter_scanned_at" date="scanned_at"/>
+                <group expand="0" string="Group By">
+                    <filter string="Event" name="group_event" context="{'group_by': 'event_id'}"/>
+                    <filter string="Device" name="group_device" context="{'group_by': 'device_id'}"/>
+                    <filter string="Result" name="group_result" context="{'group_by': 'result'}"/>
+                    <filter string="Direction" name="group_direction" context="{'group_by': 'direction'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="doorpass_scan_log_action" model="ir.actions.act_window">
+        <field name="name">Check-In Log</field>
+        <field name="res_model">doorpass.scan.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No scans yet</p>
+            <p>Every scan from every gate lands here once the device syncs, including offline scans.</p>
+        </field>
+    </record>
+</odoo>

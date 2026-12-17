@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_event_registration_form_doorpass" model="ir.ui.view">
+        <field name="name">event.registration.form.doorpass</field>
+        <field name="model">event.registration</field>
+        <field name="inherit_id" ref="event.view_event_registration_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_doorpass_open_pass" type="object" string="Attendee Pass" icon="fa-qrcode"
+                        invisible="not doorpass_token or state == 'cancel'"/>
+                <button name="action_doorpass_manual_checkin" type="object" string="Check In" icon="fa-sign-in"
+                        class="btn-primary" invisible="doorpass_scan_count &gt; 0 or state not in ('open', 'done')"/>
+                <button name="action_doorpass_undo_checkin" type="object" string="Undo Check-In" icon="fa-undo"
+                        invisible="doorpass_scan_count == 0"
+                        confirm="The ticket will be accepted again at the next scan. Continue?"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_doorpass_checkins" type="object" class="oe_stat_button" icon="fa-sign-in">
+                    <field name="doorpass_scan_count" widget="statinfo" string="Entries"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="DoorPass" name="doorpass">
+                    <group>
+                        <group string="Ticket" name="doorpass_ticket">
+                            <field name="doorpass_token"/>
+                            <field name="doorpass_pass_url" widget="url"/>
+                        </group>
+                        <group string="Check-In" name="doorpass_status">
+                            <field name="doorpass_scan_count"/>
+                            <field name="doorpass_last_scan_at"/>
+                            <field name="doorpass_last_direction"/>
+                        </group>
+                    </group>
+                    <field name="doorpass_checkin_ids" readonly="1">
+                        <list create="0" delete="0" decoration-success="result == 'accepted'"
+                              decoration-warning="result in ('duplicate', 'limit_reached')"
+                              decoration-muted="result == 'undone'"
+                              decoration-danger="result in ('invalid', 'revoked')">
+                            <field name="scanned_at"/>
+                            <field name="direction"/>
+                            <field name="result" widget="badge"
+                                   decoration-success="result == 'accepted'"
+                                   decoration-warning="result in ('duplicate', 'limit_reached')"
+                                   decoration-danger="result in ('invalid', 'revoked')"/>
+                            <field name="device_id"/>
+                            <field name="offline"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_event_registration_tree_doorpass" model="ir.ui.view">
+        <field name="name">event.registration.list.doorpass</field>
+        <field name="model">event.registration</field>
+        <field name="inherit_id" ref="event.view_event_registration_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="doorpass_scan_count" optional="show" string="Entries"/>
+                <field name="doorpass_last_scan_at" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

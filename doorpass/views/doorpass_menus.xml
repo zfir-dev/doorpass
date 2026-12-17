@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_doorpass_root" name="DoorPass" parent="event.event_main_menu" sequence="15"
+              groups="event.group_event_user"/>
+    <menuitem id="menu_doorpass_devices" name="Paired Devices" parent="menu_doorpass_root"
+              action="doorpass_device_action" sequence="10"/>
+    <menuitem id="menu_doorpass_scan_log" name="Check-In Log" parent="menu_doorpass_root"
+              action="doorpass_scan_log_action" sequence="20"/>
+</odoo>

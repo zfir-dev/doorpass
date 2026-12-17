@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_event_form_doorpass" model="ir.ui.view">
+        <field name="name">event.event.form.doorpass</field>
+        <field name="model">event.event</field>
+        <field name="inherit_id" ref="event.view_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_doorpass_open_scanner" type="object" class="oe_stat_button" icon="fa-qrcode"
+                        invisible="not doorpass_enabled">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Open</span>
+                        <span class="o_stat_text">Scanner</span>
+                    </div>
+                </button>
+                <button name="action_doorpass_devices" type="object" class="oe_stat_button" icon="fa-mobile"
+                        invisible="not doorpass_enabled">
+                    <field name="doorpass_device_count" widget="statinfo" string="Devices"/>
+                </button>
+                <button name="action_doorpass_checkins" type="object" class="oe_stat_button" icon="fa-list-ul"
+                        invisible="not doorpass_enabled">
+                    <field name="doorpass_checkin_count" widget="statinfo" string="Scans"/>
+                </button>
+                <button name="action_doorpass_checked_in" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                        invisible="not doorpass_enabled">
+                    <field name="doorpass_checked_in_count" widget="statinfo" string="Checked In"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="DoorPass" name="doorpass">
+                    <group>
+                        <group string="Check-In" name="doorpass_checkin">
+                            <field name="doorpass_enabled"/>
+                            <field name="doorpass_checkin_policy" invisible="not doorpass_enabled" widget="radio"/>
+                            <field name="doorpass_allow_offline_sync" invisible="not doorpass_enabled"/>
+                        </group>
+                        <group string="Security" name="doorpass_security" groups="event.group_event_manager"
+                               invisible="not doorpass_enabled">
+                            <field name="doorpass_signing_secret" password="True" readonly="1"/>
+                            <div colspan="2" class="text-muted">
+                                Attendee QR codes are signed with HMAC-SHA256 and verified on each scanner,
+                                even offline. Regenerating the secret invalidates every QR code already sent.
+                            </div>
+                            <button name="action_doorpass_regenerate_secret" type="object" string="Regenerate Secret"
+                                    class="btn-secondary" icon="fa-refresh" colspan="2"
+                                    confirm="Every QR code already sent for this event will stop working. Continue?"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info mb-0" role="status" invisible="not doorpass_enabled">
+                        Pair a phone in <strong>Events → DoorPass → Paired Devices</strong>, then open
+                        <strong>/doorpass/scanner</strong> on it. Scans work offline and sync automatically.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
