@@ -9,7 +9,8 @@ def _new_secret():
 
 
 class EventEvent(models.Model):
-    _inherit = 'event.event'
+    _name = 'event.event'
+    _inherit = ['event.event', 'doorpass.edition.mixin']
 
     doorpass_enabled = fields.Boolean('DoorPass Check-In', default=True,
         help='Allow the paired DoorPass scanner to check attendees in for this event.')

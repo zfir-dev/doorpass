@@ -3,3 +3,4 @@ access_doorpass_device_user,doorpass.device user,model_doorpass_device,event.gro
 access_doorpass_device_manager,doorpass.device manager,model_doorpass_device,event.group_event_manager,1,1,1,1
 access_doorpass_scan_log_user,doorpass.scan.log user,model_doorpass_scan_log,event.group_event_user,1,0,0,0
 access_doorpass_scan_log_manager,doorpass.scan.log manager,model_doorpass_scan_log,event.group_event_manager,1,1,0,1
+access_doorpass_pro_upgrade_user,doorpass.pro.upgrade user,model_doorpass_pro_upgrade,event.group_event_user,1,1,1,0

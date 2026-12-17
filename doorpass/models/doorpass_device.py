@@ -24,7 +24,7 @@ def normalize_code(code):
 class DoorpassDevice(models.Model):
     _name = 'doorpass.device'
     _description = 'DoorPass Paired Device'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'doorpass.edition.mixin']
     _order = 'state, name, id desc'
 
     name = fields.Char('Device Name', required=True, tracking=True, default=lambda self: _('Gate scanner'))
@@ -86,9 +86,19 @@ class DoorpassDevice(models.Model):
         for device in self:
             others = self.sudo().search_count([('state', '=', 'active'), ('id', '!=', device.id)])
             if others >= limit:
-                raise UserError(_(
-                    'DoorPass supports %s active scanner device. Revoke the paired device before pairing another one.'
-                ) % limit)
+                raise UserError(self._doorpass_limit_message(limit))
+
+    @api.model
+    def _doorpass_limit_message(self, limit):
+        if self._doorpass_is_pro():
+            return _(
+                'DoorPass supports %(limit)s active scanner device until your DoorPass Pro licence is active. '
+                'Revoke the paired device before pairing another one, or activate your licence in '
+                'Settings > Events > DoorPass Pro.', limit=limit)
+        return _(
+            'DoorPass Lite supports %(limit)s active scanner device. Revoke the paired device before pairing '
+            'another one, or upgrade to DoorPass Pro (%(url)s) for unlimited scanner devices and multi-gate sync.',
+            limit=limit, url=self._doorpass_upgrade_url())
 
     # ------------------------------------------------------------------
     # Pairing
