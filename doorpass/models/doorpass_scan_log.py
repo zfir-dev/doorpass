@@ -43,6 +43,7 @@ def parse_scanned_at(value, now):
 
 class DoorpassScanLog(models.Model):
     _name = 'doorpass.scan.log'
+    _inherit = ['doorpass.edition.mixin']
     _description = 'DoorPass Check-In Log'
     _order = 'scanned_at desc, id desc'
     _rec_name = 'client_event_id'
