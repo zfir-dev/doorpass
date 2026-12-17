@@ -30,6 +30,11 @@
         <field name="arch" type="xml">
             <form string="Scan" create="0" edit="0">
                 <sheet>
+                    <field name="doorpass_is_pro" invisible="1"/>
+                    <div class="alert alert-light border small" role="status" invisible="doorpass_is_pro">
+                        Need per-gate stats or a spreadsheet of every scan? <a href="https://doorpass.zfir.dev" target="_blank" rel="noopener">DoorPass Pro</a> adds gate analytics,
+                        multi-gate sync and one-click CSV scan export.
+                    </div>
                     <div class="oe_title">
                         <h1><field name="registration_id" placeholder="Unknown ticket"/></h1>
                         <field name="result" widget="badge" decoration-success="result == 'accepted'"
@@ -88,6 +93,7 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">No scans yet</p>
             <p>Every scan from every gate lands here once the device syncs, including offline scans.</p>
+            <p><a href="https://doorpass.zfir.dev" target="_blank" rel="noopener">DoorPass Pro</a> adds gate analytics and a one-click CSV export of the whole log.</p>
         </field>
     </record>
 </odoo>

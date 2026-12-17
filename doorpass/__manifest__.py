@@ -56,6 +56,7 @@ Event entry management and attendance tracking
     'depends': ['event', 'mail'],
     'data': [
         'security/ir.model.access.csv',
+        'views/doorpass_pro_upgrade_views.xml',
         'views/doorpass_device_views.xml',
         'views/doorpass_scan_log_views.xml',
         'views/event_event_views.xml',

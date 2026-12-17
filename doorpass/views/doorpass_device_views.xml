@@ -33,6 +33,15 @@
                 </header>
                 <sheet>
                     <widget name="web_ribbon" title="Revoked" bg_color="text-bg-danger" invisible="state != 'revoked'"/>
+                    <field name="doorpass_is_pro" invisible="1"/>
+                    <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status" invisible="doorpass_is_pro">
+                        <span class="flex-grow-1">
+                            <strong>DoorPass Lite</strong> includes 1 active scanner device.
+                            <strong>DoorPass Pro</strong> adds unlimited scanner devices, per-gate device scoping,
+                            multi-gate sync, gate analytics and CSV scan export.
+                        </span>
+                        <a href="https://doorpass.zfir.dev" target="_blank" rel="noopener" class="btn btn-sm btn-primary" role="button">Upgrade to Pro</a>
+                    </div>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name" placeholder="e.g. North Gate - Phone 1"/></h1>
@@ -115,6 +124,7 @@
             <p class="o_view_nocontent_smiling_face">Pair your first gate scanner</p>
             <p>Create a device, generate a pairing code and scan it from <strong>/doorpass/scanner</strong>
                 on a phone. The phone then validates tickets offline and syncs when it is back online.</p>
+            <p>DoorPass Lite pairs 1 active scanner. <a href="https://doorpass.zfir.dev" target="_blank" rel="noopener">DoorPass Pro</a> adds unlimited scanners, one per gate.</p>
         </field>
     </record>
 </odoo>

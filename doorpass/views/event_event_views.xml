@@ -33,6 +33,10 @@
                             <field name="doorpass_enabled"/>
                             <field name="doorpass_checkin_policy" invisible="not doorpass_enabled" widget="radio"/>
                             <field name="doorpass_allow_offline_sync" invisible="not doorpass_enabled"/>
+                            <div colspan="2" class="text-muted small" invisible="doorpass_is_pro or not doorpass_enabled">
+                                Re-entry, multi-entry, once-per-day and time-window policies, plus per ticket type
+                                overrides, come with <a href="https://doorpass.zfir.dev" target="_blank" rel="noopener">DoorPass Pro</a>.
+                            </div>
                         </group>
                         <group string="Security" name="doorpass_security" groups="event.group_event_manager"
                                invisible="not doorpass_enabled">
@@ -49,6 +53,17 @@
                     <div class="alert alert-info mb-0" role="status" invisible="not doorpass_enabled">
                         Pair a phone in <strong>Events → DoorPass → Paired Devices</strong>, then open
                         <strong>/doorpass/scanner</strong> on it. Scans work offline and sync automatically.
+                    </div>
+                    <field name="doorpass_is_pro" invisible="1"/>
+                    <div class="alert alert-light border d-flex flex-wrap align-items-center gap-2 mt-2 mb-0" role="status"
+                         invisible="doorpass_is_pro or not doorpass_enabled">
+                        <span class="flex-grow-1">
+                            <strong>DoorPass Lite</strong> covers 1 scanner device with single-entry check-in.
+                            <strong>DoorPass Pro</strong> adds unlimited gate scanners, advanced entry policies,
+                            gate analytics and CSV scan export.
+                        </span>
+                        <button name="%(doorpass.doorpass_pro_upgrade_action)d" type="action" string="Compare editions"
+                                class="btn-secondary btn-sm"/>
                     </div>
                 </page>
             </xpath>

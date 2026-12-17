@@ -6,4 +6,6 @@
               action="doorpass_device_action" sequence="10"/>
     <menuitem id="menu_doorpass_scan_log" name="Check-In Log" parent="menu_doorpass_root"
               action="doorpass_scan_log_action" sequence="20"/>
+    <menuitem id="menu_doorpass_pro_upgrade" name="DoorPass Pro" parent="menu_doorpass_root"
+              action="doorpass_pro_upgrade_action" sequence="90"/>
 </odoo>
