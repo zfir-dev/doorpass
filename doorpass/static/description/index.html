@@ -1,0 +1,102 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
+        <div class="text-center" style="padding:24px 12px 8px;">
+            <img src="icon.png" alt="DoorPass" style="width:96px;height:96px;border-radius:20px;"/>
+            <h2 style="font-size:34px;font-weight:800;margin:16px 0 6px;color:#0f172a;">DoorPass Event Check-in</h2>
+            <p style="font-size:18px;color:#475569;max-width:720px;margin:0 auto;">
+                Turn any phone into an offline-first QR scanner for Odoo Events. Signed tickets are verified on the
+                device, so the door keeps moving even when the venue Wi-Fi does not.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
+        <div class="row" style="margin:12px 0;">
+            <div class="col-md-4" style="padding:12px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Works offline</h3>
+                    <p style="color:#475569;">The scanner app downloads signed tickets and checks them with no connection. Scans queue up and sync automatically.</p>
+                </div>
+            </div>
+            <div class="col-md-4" style="padding:12px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Tamper-proof QR codes</h3>
+                    <p style="color:#475569;">Each attendee QR code is signed with HMAC-SHA256 using a per-event secret. Edited or forged codes show red instantly.</p>
+                </div>
+            </div>
+            <div class="col-md-4" style="padding:12px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;height:100%;">
+                    <h3 style="font-size:19px;font-weight:700;color:#0f172a;">Built on Odoo Events</h3>
+                    <p style="color:#475569;">Uses your existing events, ticket types and registrations. Accepted scans mark attendees as Attended.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
+        <h3 class="text-center" style="font-size:26px;font-weight:800;color:#0f172a;margin:24px 0 12px;">Event settings and live counters</h3>
+        <p class="text-center" style="color:#475569;">Smart buttons show paired devices, scans and checked-in attendees. Open the scanner straight from the event.</p>
+        <div class="text-center"><img src="screenshot_event_form.png" alt="Event form with DoorPass" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
+        <div class="row" style="align-items:center;margin-top:28px;">
+            <div class="col-md-6" style="padding:12px;">
+                <h3 style="font-size:24px;font-weight:800;color:#0f172a;">Offline scanner app</h3>
+                <ul style="color:#475569;font-size:16px;line-height:1.7;">
+                    <li>Installable app at <code>/doorpass/scanner</code> (Android, iPhone, laptops)</li>
+                    <li>Camera scanning, manual code entry and attendee name search</li>
+                    <li>Green, yellow and red feedback in well under a second</li>
+                    <li>Pending scans counter and automatic background sync</li>
+                    <li>Pair a phone in seconds with a short-lived QR pairing code</li>
+                </ul>
+            </div>
+            <div class="col-md-6 text-center" style="padding:12px;">
+                <img src="screenshot_scanner.png" alt="DoorPass scanner" style="max-width:320px;width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.25);"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
+        <div class="row" style="align-items:center;margin-top:28px;">
+            <div class="col-md-6 text-center" style="padding:12px;">
+                <img src="screenshot_ticket.png" alt="Attendee pass" style="max-width:320px;width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.25);"/>
+            </div>
+            <div class="col-md-6" style="padding:12px;">
+                <h3 style="font-size:24px;font-weight:800;color:#0f172a;">Mobile attendee pass</h3>
+                <p style="color:#475569;font-size:16px;">Every registration gets a private pass page at <code>/doorpass/ticket/&lt;token&gt;</code> with the event, ticket type, check-in status and a large scannable QR code.</p>
+                <h3 style="font-size:24px;font-weight:800;color:#0f172a;margin-top:20px;">Desk tools</h3>
+                <p style="color:#475569;font-size:16px;">Check an attendee in by hand or undo a mistaken check-in from the registration form. Every scan lands in the Check-In Log.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:1100px;margin:0 auto;">
+        <h3 class="text-center" style="font-size:26px;font-weight:800;color:#0f172a;margin:28px 0 12px;">Paired device and check-in log</h3>
+        <div class="text-center"><img src="screenshot_devices.png" alt="Check-in log" style="max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);"/></div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width:900px;margin:0 auto;">
+        <div style="background:#0f172a;color:#e2e8f0;border-radius:16px;padding:24px;margin:28px 0;">
+            <h3 style="font-size:22px;font-weight:800;color:#fff;">Setup in three steps</h3>
+            <ol style="font-size:16px;line-height:1.8;margin:0;">
+                <li>Install the module. Every event gets a DoorPass tab and every registration a signed QR code.</li>
+                <li>In Events → DoorPass → Paired Devices, create a device and generate a pairing code.</li>
+                <li>Open <code style="color:#86efac;">/doorpass/scanner</code> on a phone, scan the pairing code and start checking people in.</li>
+            </ol>
+        </div>
+        <p class="text-center" style="color:#475569;">Questions or feedback: <a href="mailto:izafirsk@gmail.com">izafirsk@gmail.com</a></p>
+    </div>
+</section>
