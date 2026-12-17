@@ -16,6 +16,17 @@ DoorPass turns any phone into a gate scanner. Attendee QR codes are signed with 
 - One paired scanner device: short-lived pairing codes, hashed device tokens, revocation
 - Check-In Log and live counters on the event form
 
+## DoorPass Pro
+
+DoorPass Pro installs next to this free Lite addon and keeps your events, devices and scans. It adds:
+
+- Unlimited active scanner devices, per-gate device scoping and multi-gate sync
+- Re-entry, multi-entry, daily and time window check-in policies, with per ticket type overrides
+- Gate analytics (graph and pivot) and one-click CSV scan export
+- Apple Wallet (`.pkpass`) and Google Wallet pass export for attendee tickets
+
+See https://doorpass.zfir.dev for details.
+
 ## Branches
 
 | Odoo | Branch |
