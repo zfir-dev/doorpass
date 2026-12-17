@@ -70,7 +70,7 @@
                 <filter string="Offline" name="filter_offline" domain="[('offline', '=', True)]"/>
                 <separator/>
                 <filter string="Scanned" name="filter_scanned_at" date="scanned_at"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Event" name="group_event" context="{'group_by': 'event_id'}"/>
                     <filter string="Device" name="group_device" context="{'group_by': 'device_id'}"/>
                     <filter string="Result" name="group_result" context="{'group_by': 'result'}"/>
