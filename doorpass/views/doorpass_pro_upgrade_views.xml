@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="doorpass_pro_upgrade_view_form" model="ir.ui.view">
+        <field name="name">doorpass.pro.upgrade.form</field>
+        <field name="model">doorpass.pro.upgrade</field>
+        <field name="arch" type="xml">
+            <form string="DoorPass Pro" create="0" edit="0" delete="0">
+                <sheet>
+                    <field name="doorpass_is_pro" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>DoorPass Lite vs DoorPass Pro</h1>
+                        <p class="text-muted">Everything in Lite stays free. Pro adds the tools for busy, multi-gate events.</p>
+                    </div>
+                    <div class="alert alert-success" role="status" invisible="not doorpass_is_pro">
+                        DoorPass Pro is installed. Manage your licence in Settings &gt; Events &gt; DoorPass Pro.
+                    </div>
+                    <table class="table table-sm table-borderless align-middle o_doorpass_compare" style="max-width:820px;">
+                        <thead>
+                            <tr class="border-bottom">
+                                <th>Feature</th>
+                                <th class="text-center" style="width:140px;">Lite</th>
+                                <th class="text-center" style="width:140px;">Pro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Signed QR e-tickets and attendee pass page</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>Offline PWA scanner with background sync</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>Duplicate scan detection and Check-In Log</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>Active scanner devices</td><td class="text-center">1</td><td class="text-center fw-bold">Unlimited</td></tr>
+                            <tr><td>Per-gate device scoping and multi-gate sync</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>Check-in policies</td><td class="text-center">Single entry</td><td class="text-center">Re-entry, multi-entry, daily, time window</td></tr>
+                            <tr><td>Per ticket type policy overrides</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>Gate analytics (graph and pivot)</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>One-click CSV scan export</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                        </tbody>
+                    </table>
+                    <div invisible="doorpass_is_pro" class="mt-3">
+                        <a href="https://doorpass.zfir.dev" target="_blank" rel="noopener" class="btn btn-primary" role="button">
+                            <i class="fa fa-external-link me-1" title="Opens doorpass.zfir.dev"/> Get DoorPass Pro
+                        </a>
+                        <span class="text-muted ms-2">Install it next to DoorPass Lite. Your events, devices and scans are kept.</span>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="doorpass_pro_upgrade_action" model="ir.actions.server">
+        <field name="name">DoorPass Pro</field>
+        <field name="model_id" ref="model_doorpass_pro_upgrade"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_upgrade()</field>
+    </record>
+</odoo>
