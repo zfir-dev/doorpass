@@ -46,10 +46,10 @@ Event entry management and attendance tracking
 * Real-time attendance tracking per event.
 * Check-in log and scan audit log of every scan, device and result.
 """,
-    'version': '18.0.1.0.3',
+    'version': '18.0.1.0.4',
     'category': 'Marketing/Events',
-    'author': 'Zafir Sk Heerah',
-    'maintainer': 'Zafir Sk Heerah',
+    'author': 'zfir',
+    'maintainer': 'zfir',
     'website': 'https://github.com/zfir-dev/doorpass',
     'support': 'izafirsk@gmail.com',
     'license': 'LGPL-3',
