@@ -32,6 +32,7 @@
                             <tr><td>Per ticket type policy overrides</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
                             <tr><td>Gate analytics (graph and pivot)</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
                             <tr><td>One-click CSV scan export</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
+                            <tr><td>Apple Wallet (.pkpass) and Google Wallet pass export</td><td class="text-center text-muted">-</td><td class="text-center"><i class="fa fa-check text-success" title="Included"/></td></tr>
                         </tbody>
                     </table>
                     <div invisible="doorpass_is_pro" class="mt-3">
