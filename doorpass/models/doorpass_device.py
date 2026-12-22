@@ -48,10 +48,14 @@ class DoorpassDevice(models.Model):
     scan_count = fields.Integer('Scans', readonly=True, copy=False)
     checkin_ids = fields.One2many('doorpass.scan.log', 'device_id', string='Check-In Log')
 
-    _sql_constraints = [
-        ('token_hash_unique', 'UNIQUE(token_hash)', 'Device tokens must be unique.'),
-        ('pairing_code_unique', 'UNIQUE(pairing_code)', 'Pairing codes must be unique.'),
-    ]
+    _token_hash_unique = models.Constraint(
+        'UNIQUE(token_hash)',
+        'Device tokens must be unique.',
+    )
+    _pairing_code_unique = models.Constraint(
+        'UNIQUE(pairing_code)',
+        'Pairing codes must be unique.',
+    )
 
     @api.depends('pairing_code', 'pairing_expires_at')
     def _compute_pairing(self):

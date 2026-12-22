@@ -20,9 +20,10 @@ class EventRegistration(models.Model):
         readonly=True, copy=False)
     doorpass_checkin_ids = fields.One2many('doorpass.scan.log', 'registration_id', string='Scans')
 
-    _sql_constraints = [
-        ('doorpass_token_unique', 'UNIQUE(doorpass_token)', 'Each registration needs its own DoorPass token.'),
-    ]
+    _doorpass_token_unique = models.Constraint(
+        'UNIQUE(doorpass_token)',
+        'Each registration needs its own DoorPass token.',
+    )
 
     @api.depends('doorpass_token', 'event_id', 'event_ticket_id', 'name')
     def _compute_doorpass_qr_payload(self):
