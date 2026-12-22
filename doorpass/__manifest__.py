@@ -46,7 +46,7 @@ Event entry management and attendance tracking
 * Real-time attendance tracking per event.
 * Check-in log and scan audit log of every scan, device and result.
 """,
-    'version': '19.0.1.0.4',
+    'version': '19.0.1.0.5',
     'category': 'Marketing/Events',
     'author': 'zfir',
     'maintainer': 'zfir',

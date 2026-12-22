@@ -61,9 +61,10 @@ class DoorpassScanLog(models.Model):
     offline = fields.Boolean('Scanned Offline', readonly=True)
     note = fields.Char(readonly=True)
 
-    _sql_constraints = [
-        ('client_event_id_unique', 'UNIQUE(client_event_id)', 'Each scan is recorded once.'),
-    ]
+    _client_event_id_unique = models.Constraint(
+        'UNIQUE(client_event_id)',
+        'Each scan is recorded once.',
+    )
 
     # ------------------------------------------------------------------
     # Scan processing
